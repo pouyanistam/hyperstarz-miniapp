@@ -127,28 +127,25 @@ h1 { font-size: clamp(1.5rem, 6vw, 2.15rem); line-height: 1.35; font-weight: 800
 .hero-copy p { color: #e0d9cf; font-size: .875rem; }
 .hero-copy .primary { max-inline-size: 100%; margin-block-start: .25rem; }
 .hero-logo {
-  display: grid;
-  justify-items: center;
-  gap: .2rem;
+  position: relative;
   min-width: 0;
   flex: 1 1 7rem;
   max-width: min(100%, 12rem);
   margin-inline: auto;
-}
-.hero-logo svg { display: block; width: 91%; height: auto; filter: drop-shadow(0 .15rem .6rem #e8a23544); }
-.hero-wordmark {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 3.25;
+  aspect-ratio: 1;
   overflow: hidden;
   mix-blend-mode: screen;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent),
+              linear-gradient(to bottom, transparent, black 9%, black 91%, transparent);
+  mask-composite: intersect;
 }
-.hero-wordmark img {
+.hero-logo img {
   position: absolute;
-  top: -334%;
-  left: -39%;
-  width: 178%;
+  top: 52%;
+  left: 50%;
+  width: 156%;
   height: auto;
+  transform: translate(-50%, -50%);
 }
 
 .primary, .secondary, .quiet {
