@@ -37,20 +37,21 @@ p, h1, h2, dl, dd { margin: 0; }
   border-radius: 50%; color: var(--muted); text-decoration: none;
 }
 .hero {
-  position: relative; isolation: isolate; overflow: hidden; display: grid; justify-items: start; align-content: end;
-  min-height: 13.2rem; gap: 1.05rem; border: 1px solid #4c3f2e; border-radius: 1.3rem; padding: 1.25rem;
-  background: radial-gradient(ellipse at 13% 70%, #524027, transparent 70%), #242026;
+  isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); align-items: center;
+  min-height: 13.2rem; gap: .55rem; border: 1px solid #4c3f2e; border-radius: 1.3rem; padding: clamp(.8rem, 4vw, 1.25rem);
+  background: radial-gradient(ellipse at 18% 65%, #3e2d1e, transparent 65%), #201d22;
 }
 h1 { font-size: clamp(1.55rem, 6vw, 2.15rem); line-height: 1.45; }
-.hero h1 { margin: 0; }
-.star-art { position: absolute; z-index: -1; inset-inline-end: .45rem; inset-block-start: 1.2rem; width: 9.3rem; height: 9.3rem; pointer-events: none; }
-.star-art i { position: absolute; inset: .15rem; border: 1px solid #f4d28b38; border-radius: 50%; transform: rotate(-24deg) scaleY(.58); }
-.star-art span {
-  position: absolute; inset: .2rem .8rem; font: 7.5rem/1 "Segoe UI Symbol", sans-serif; color: #e9b452;
-  background: linear-gradient(140deg, #fff2bd 24%, #edbb67 54%, #a86c30 80%);
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; transform: rotate(-14deg);
+.hero-copy { display: grid; justify-items: start; gap: .95rem; }
+.hero h1 { font-size: clamp(1.25rem, 5.1vw, 2rem); }
+.hero-logo {
+  position: relative; justify-self: center; width: min(100%, 12rem); aspect-ratio: 1; overflow: hidden;
+  mix-blend-mode: screen;
 }
-.star-art b { position: absolute; inset-inline-end: 0; inset-block-start: .15rem; color: var(--gold); font-size: 1.45rem; }
+.hero-logo img {
+  position: absolute; inset-block-start: 52%; left: 50%; transform: translate(-50%, -50%);
+  width: 156%; height: auto; display: block;
+}
 
 .primary, .secondary {
   display: inline-flex; align-items: center; justify-content: center; min-height: 2.85rem; padding: .55rem 1.15rem;
