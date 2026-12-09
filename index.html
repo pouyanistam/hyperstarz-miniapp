@@ -6,13 +6,31 @@
   <meta name="theme-color" content="#111215">
   <title>HyperStarz</title>
   <link rel="preload" href="./fonts/ravagh-fanum.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=tiles6">
+  <link rel="stylesheet" href="./style.css?v=marks7">
   <script src="https://telegram.org/js/telegram-web-app.js?65" defer></script>
   <script src="./app.js?v=studio4" defer></script>
 </head>
 <body>
   <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="icon-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3L12 17.5l-5.6 2.9 1.1-6.3-4.6-4.5 6.3-.9L12 3Z"/></symbol>
+    <linearGradient id="pack-star-face" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fff4c3"/>
+      <stop offset=".42" stop-color="#fbd276"/>
+      <stop offset="1" stop-color="#cb7c29"/>
+    </linearGradient>
+    <linearGradient id="pack-star-side" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#efa947"/>
+      <stop offset="1" stop-color="#89501e"/>
+    </linearGradient>
+    <symbol id="pack-star" viewBox="0 0 64 64">
+      <path d="M28 7q2-4 4 0l7 13 15 2q4 1 1 4l-11 11 3 15q.5 4-3 2l-14-7-13 7q-4 2-3-2l3-15L6 26q-3-3 1-4l15-2Z"
+        fill="url(#pack-star-side)" transform="translate(2 4)"/>
+      <path d="M28 7q2-4 4 0l7 13 15 2q4 1 1 4l-11 11 3 15q.5 4-3 2l-14-7-13 7q-4 2-3-2l3-15L6 26q-3-3 1-4l15-2Z"
+        fill="url(#pack-star-face)" stroke="#ffe9b1" stroke-width="1.35"/>
+      <path d="m30 9-5 14-16 2 11 11-3 13" fill="none" stroke="#fff3c3" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
+      <path d="m30 44 13 7-3-14 11-11-14-3" fill="none" stroke="#ad6022" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/>
+      <path d="M54 2c.55 4.2 1.8 5.5 6 6-4.2.55-5.45 1.8-6 6-.55-4.2-1.8-5.45-6-6 4.2-.55 5.45-1.8 6-6Z" fill="#ffe8a7"/>
+    </symbol>
     <symbol id="icon-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 16h6"/></symbol>
     <symbol id="icon-order" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12h8m-4-4v8"/></symbol>
     <symbol id="icon-list" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h4"/></symbol>
@@ -23,10 +41,11 @@
   <a class="skip" href="#main">رفتن به محتوای اصلی</a>
   <div class="shell">
     <header class="top">
-      <div class="brand" dir="ltr">
-        <svg class="icon" aria-hidden="true"><use href="#icon-star"/></svg>
-        <span>HyperStarz</span>
-      </div>
+      <button type="button" class="brand" data-open="home" aria-label="خانهٔ هایپراستارز">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="./assets/hyperstarz-logo.png" width="1254" height="1254" alt="" decoding="async">
+        </span>
+      </button>
       <button type="button" class="quiet top-link" data-open="history">پیگیری <svg class="icon" aria-hidden="true"><use href="#icon-list"/></svg></button>
     </header>
 
@@ -50,25 +69,25 @@
         <div class="packages">
           <button type="button" class="package" data-quantity="50" aria-label="انتخاب پکیج ۵۰ استارز">
             <span class="pack-label">استارز تلگرام</span>
-            <span class="pack-medallion" aria-hidden="true"><svg class="icon"><use href="#icon-star"/></svg></span>
+            <svg class="pack-art" aria-hidden="true"><use href="#pack-star"/></svg>
             <strong class="pack-count">۵۰</strong>
             <svg class="icon pack-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
           </button>
           <button type="button" class="package" data-quantity="100" aria-label="انتخاب پکیج ۱۰۰ استارز">
             <span class="pack-label">استارز تلگرام</span>
-            <span class="pack-medallion" aria-hidden="true"><svg class="icon"><use href="#icon-star"/></svg></span>
+            <svg class="pack-art" aria-hidden="true"><use href="#pack-star"/></svg>
             <strong class="pack-count">۱۰۰</strong>
             <svg class="icon pack-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
           </button>
           <button type="button" class="package" data-quantity="250" aria-label="انتخاب پکیج ۲۵۰ استارز">
             <span class="pack-label">استارز تلگرام</span>
-            <span class="pack-medallion" aria-hidden="true"><svg class="icon"><use href="#icon-star"/></svg></span>
+            <svg class="pack-art" aria-hidden="true"><use href="#pack-star"/></svg>
             <strong class="pack-count">۲۵۰</strong>
             <svg class="icon pack-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
           </button>
           <button type="button" class="package" data-quantity="500" aria-label="انتخاب پکیج ۵۰۰ استارز">
             <span class="pack-label">استارز تلگرام</span>
-            <span class="pack-medallion" aria-hidden="true"><svg class="icon"><use href="#icon-star"/></svg></span>
+            <svg class="pack-art" aria-hidden="true"><use href="#pack-star"/></svg>
             <strong class="pack-count">۵۰۰</strong>
             <svg class="icon pack-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
           </button>

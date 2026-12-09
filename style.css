@@ -81,8 +81,31 @@ p, h1, h2, dl, dd, ol { margin: 0; }
   min-height: var(--hit);
   margin-block-end: .875rem;
 }
-.brand { display: inline-flex; align-items: center; gap: .5rem; font-weight: 800; letter-spacing: .02em; }
-.brand .icon { stroke: var(--gold); }
+.brand {
+  display: grid;
+  place-items: center;
+  width: 3.65rem;
+  height: 3rem;
+  padding: 0;
+  border: 1px solid #4e3a26;
+  border-radius: .95rem;
+  background: radial-gradient(ellipse at center, #312419, var(--background));
+}
+.brand-mark {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  mix-blend-mode: screen;
+}
+.brand-mark img {
+  position: absolute;
+  top: -38%;
+  left: -54%;
+  width: 200%;
+  height: auto;
+}
 .top-link .icon { width: 1rem; height: 1rem; }
 
 .hero {
@@ -140,7 +163,7 @@ h1 { font-size: clamp(1.5rem, 6vw, 2.15rem); line-height: 1.35; font-weight: 800
 .section-title { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin: 1.15rem 0 .3rem; }
 h2 { font-size: 1.085rem; font-weight: 750; }
 
-.packages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+.packages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; container-type: inline-size; }
 .package, .panel, .field, .amount, .order-summary {
   border: 1px solid var(--line);
   border-radius: 1rem;
@@ -161,24 +184,20 @@ h2 { font-size: 1.085rem; font-weight: 750; }
 .pack-label {
   grid-area: label;
   min-width: 0;
+  overflow-wrap: anywhere;
   line-height: 1.4;
   font-size: .83rem;
   font-weight: 650;
   color: var(--muted);
 }
-.pack-medallion {
+.pack-art {
   grid-area: emblem;
-  display: grid;
-  place-items: center;
-  width: clamp(2rem, 10vw, 2.75rem);
+  display: block;
+  width: clamp(2.5rem, 11.75vw, 3.65rem);
+  height: auto;
   aspect-ratio: 1;
-  border-radius: 50%;
-  border: 1px solid #f0ce87;
-  background: linear-gradient(135deg, #ffe4a5 8%, #d6a452 52%, #925924);
-  box-shadow: inset 0 0 0 2px #4e331f59, 0 .3rem .65rem #0c090862;
-  color: #443021;
+  filter: drop-shadow(0 .16rem .34rem #e8a85540);
 }
-.pack-medallion .icon { width: 55%; height: 55%; }
 .pack-count {
   grid-area: count;
   align-self: end;
@@ -194,6 +213,12 @@ h2 { font-size: 1.085rem; font-weight: 750; }
   width: 1rem;
   height: 1rem;
   color: var(--muted);
+}
+@container (max-width: 16rem) {
+  .package {
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas: "emblem emblem" "label label" ". ." "count arrow";
+  }
 }
 
 .flow-head { margin-block: .65rem 1.15rem; }
@@ -325,6 +350,7 @@ input[aria-invalid] { outline: 2px solid var(--error); outline-offset: 2px; }
 .bottom [aria-current] .tab-icon { background: var(--gold-soft); }
 
 @media (hover: hover) {
+  .brand:hover { border-color: var(--gold); }
   .package:hover { border-color: var(--gold); }
   .keypad button:hover { background: var(--raised); }
   .quiet:hover, .bottom button:hover { background: var(--surface); }
