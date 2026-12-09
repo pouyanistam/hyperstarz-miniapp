@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#090909">
   <title>HyperStarz</title>
   <link rel="preload" href="./fonts/ravagh-fanum.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=matte11">
+  <link rel="stylesheet" href="./style.css?v=vector13">
   <script src="https://telegram.org/js/telegram-web-app.js?65" defer></script>
   <script src="./app.js?v=matte11" defer></script>
 </head>
@@ -52,8 +52,26 @@
             <p>تعداد و گیرنده را انتخاب کن.</p>
             <button class="primary" type="button" data-open="order">سفارش جدید <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
           </div>
-          <div class="hero-logo">
-            <img src="./assets/hyperstarz-logo.png" width="1254" height="1254" alt="لوگوی هایپراستارز" decoding="async" fetchpriority="high">
+          <div class="hero-logo" role="img" aria-label="لوگوی هایپراستارز">
+            <svg viewBox="0 0 164 142" aria-hidden="true">
+              <defs>
+                <linearGradient id="hero-gold" x1="0" y1="0" x2=".75" y2="1">
+                  <stop stop-color="#fff7ca"/><stop offset=".3" stop-color="#ffc94b"/>
+                  <stop offset=".63" stop-color="#875015"/><stop offset="1" stop-color="#ffcf48"/>
+                </linearGradient>
+                <linearGradient id="hero-orbit" x1="0" y1="1" x2="1" y2="0">
+                  <stop stop-color="#ffbf22"/><stop offset=".6" stop-color="#fff4b6"/><stop offset="1" stop-color="#e39615"/>
+                </linearGradient>
+              </defs>
+              <path d="M21 95C32 71 102 35 135 40c21 3 20 14 5 31" fill="none" stroke="url(#hero-orbit)" stroke-width="3"/>
+              <path d="M73 12q7-12 14 0l18 34 37 7q13 3 3 13l-27 26 5 32q2 13-10 8l-33-16-33 16q-12 5-10-8l5-32-26-26q-10-10 3-13l36-7Z"
+                    fill="url(#hero-gold)" stroke="#ffdc76" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M78 15 59 50 23 57q-6 1-4 5M117 124l-5-31" fill="none" stroke="#fff4bc" stroke-width="3" stroke-linecap="round"/>
+              <path d="M56 76 103 60q5-2 4 3l-7 29q-1 5-5 2L81 83l16-14-22 11-17-2q-5-1-2-2Z" fill="#fffdf5"/>
+              <path d="M30 87c-18 17-21 31-2 33 29 3 89-24 115-51 12-13 13-24 2-27" fill="none" stroke="url(#hero-orbit)" stroke-width="4" stroke-linecap="round"/>
+              <path d="M127 13q1 9 10 10-9 1-10 10-1-9-10-10 9-1 10-10Z" fill="#fff1ad"/>
+            </svg>
+            <span class="hero-wordmark"><img src="./assets/hyperstarz-logo.png" width="1254" height="1254" alt="" decoding="async"></span>
           </div>
         </div>
 
