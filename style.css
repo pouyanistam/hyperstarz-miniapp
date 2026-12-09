@@ -87,9 +87,9 @@ p, h1, h2, dl, dd, ol { margin: 0; }
   width: 3.65rem;
   height: 3rem;
   padding: 0;
-  border: 1px solid #4e3a26;
+  border: 0;
   border-radius: .95rem;
-  background: radial-gradient(ellipse at center, #312419, var(--background));
+  background: transparent;
 }
 .brand-mark {
   position: relative;
@@ -98,6 +98,7 @@ p, h1, h2, dl, dd, ol { margin: 0; }
   overflow: hidden;
   border-radius: inherit;
   mix-blend-mode: screen;
+  mask-image: radial-gradient(ellipse 75% 72% at center, #000 68%, transparent);
 }
 .brand-mark img {
   position: absolute;
@@ -350,7 +351,6 @@ input[aria-invalid] { outline: 2px solid var(--error); outline-offset: 2px; }
 .bottom [aria-current] .tab-icon { background: var(--gold-soft); }
 
 @media (hover: hover) {
-  .brand:hover { border-color: var(--gold); }
   .package:hover { border-color: var(--gold); }
   .keypad button:hover { background: var(--raised); }
   .quiet:hover, .bottom button:hover { background: var(--surface); }
