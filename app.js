@@ -130,7 +130,15 @@ keypad.addEventListener("click", (event) => {
 });
 
 quantity.addEventListener("input", () => fieldError(quantity));
-recipient.addEventListener("input", () => fieldError(recipient));
+recipient.addEventListener("input", () => {
+  const prefix = recipient.value.match(/^\s*@+/)?.[0];
+  if (prefix) {
+    const position = Math.max(0, recipient.selectionStart - prefix.length);
+    recipient.value = recipient.value.slice(prefix.length);
+    recipient.setSelectionRange(position, position);
+  }
+  fieldError(recipient);
+});
 recipient.addEventListener("blur", () => {
   if (recipient.value.trim() && !validRecipient()) fieldError(recipient, "نام کاربری تلگرام را با حروف انگلیسی وارد کن.");
 });

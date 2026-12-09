@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#111215">
   <title>HyperStarz</title>
   <link rel="preload" href="./fonts/ravagh-fanum.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=steps9">
+  <link rel="stylesheet" href="./style.css?v=handle10">
   <script src="https://telegram.org/js/telegram-web-app.js?65" defer></script>
-  <script src="./app.js?v=studio4" defer></script>
+  <script src="./app.js?v=handle10" defer></script>
 </head>
 <body>
   <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -133,7 +133,10 @@
             </div>
             <div class="field">
               <label for="recipient">نام کاربری گیرنده</label>
-              <input id="recipient" name="recipient" type="text" dir="ltr" maxlength="33" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@username" aria-describedby="recipient-hint recipient-error" required>
+              <div class="handle-input" dir="ltr">
+                <span aria-hidden="true">@</span>
+                <input id="recipient" name="recipient" type="text" maxlength="33" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="username" aria-describedby="recipient-hint recipient-error" required>
+              </div>
               <p class="hint" id="recipient-hint">نام کاربری حسابی که استارز را دریافت می‌کند.</p>
               <p class="error" id="recipient-error" role="alert" hidden></p>
             </div>

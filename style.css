@@ -303,6 +303,17 @@ h2 { font-size: 1.085rem; font-weight: 750; }
 }
 .field input::placeholder { color: var(--muted); }
 .field input, .receipt dd[dir="ltr"] { font-family: "Segoe UI", sans-serif; }
+.handle-input { position: relative; }
+.handle-input span {
+  position: absolute;
+  inset-inline-start: .75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-family: "Segoe UI", sans-serif;
+  color: var(--gold);
+}
+.handle-input input { padding-inline-start: 1.9rem; }
 .error { color: var(--error); margin-block-start: .25rem; }
 input[aria-invalid] { outline: 2px solid var(--error); outline-offset: 2px; }
 .receipt dl div { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .4rem .75rem; padding-block: .55rem; }
