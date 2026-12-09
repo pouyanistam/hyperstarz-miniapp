@@ -10,12 +10,12 @@
   color-scheme: dark;
   font-family: Ravagh, Tahoma, "Segoe UI", sans-serif;
   line-height: 1.5;
-  --background: #111215;
-  --surface: #1b1d22;
-  --raised: #24262d;
+  --background: #090909;
+  --surface: #141414;
+  --raised: #1d1d1d;
   --text: #f7f4ee;
   --muted: #b9b6b5;
-  --line: #45464e;
+  --line: #383838;
   --gold: #f4d38e;
   --gold-soft: #352c21;
   --on-gold: #21190e;
@@ -119,7 +119,7 @@ p, h1, h2, dl, dd, ol { margin: 0; }
   padding: clamp(.875rem, 4.5vw, 1.45rem);
   border: 1px solid #62503a;
   border-radius: 1.35rem;
-  background: radial-gradient(ellipse at 15% 55%, #44301f, transparent 70%), #211e24;
+  background: radial-gradient(ellipse at 15% 55%, #2a2017, transparent 70%), #151414;
 }
 h1 { font-size: clamp(1.5rem, 6vw, 2.15rem); line-height: 1.35; font-weight: 800; }
 .hero h1 { font-size: clamp(1.33rem, 5.6vw, 2rem); }
@@ -127,6 +127,9 @@ h1 { font-size: clamp(1.5rem, 6vw, 2.15rem); line-height: 1.35; font-weight: 800
 .hero-copy p { color: #e0d9cf; font-size: .875rem; }
 .hero-copy .primary { max-inline-size: 100%; margin-block-start: .25rem; }
 .hero-logo {
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent),
+              linear-gradient(to bottom, transparent, black 9%, black 91%, transparent);
+  mask-composite: intersect;
   position: relative;
   flex: 1 1 7rem;
   max-width: min(100%, 12rem);
@@ -180,7 +183,7 @@ h2 { font-size: 1.085rem; font-weight: 750; }
   gap: .4rem;
   padding: clamp(.7rem, 3.5vw, 1.15rem);
   text-align: start;
-  background: radial-gradient(ellipse at 12% 6%, #2b2622, transparent 70%), var(--surface);
+  background: radial-gradient(ellipse at 12% 6%, #211b16, transparent 70%), var(--surface);
 }
 .pack-label {
   grid-area: label;

@@ -184,8 +184,9 @@ window.addEventListener("popstate", () => restoreLocation(true));
 if (insideTelegram) {
   app.ready();
   if (app.isVersionAtLeast?.("6.9")) {
-    app.setHeaderColor("#111215");
-    app.setBackgroundColor("#111215");
+    const background = getComputedStyle(document.documentElement).getPropertyValue("--background").trim();
+    app.setHeaderColor(background);
+    app.setBackgroundColor(background);
   }
   app.expand();
   app.BackButton?.onClick(() => {
