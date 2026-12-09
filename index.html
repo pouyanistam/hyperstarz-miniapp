@@ -3,59 +3,83 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#121212">
-  <title>HyperStarz | خرید استارز تلگرام</title>
-  <link rel="stylesheet" href="./style.css">
+  <meta name="theme-color" content="#101011">
+  <title>HyperStarz</title>
+  <link rel="stylesheet" href="./style.css?v=dashboard1">
   <script src="https://telegram.org/js/telegram-web-app.js?65" defer></script>
-  <script src="./app.js" defer></script>
+  <script src="./app.js?v=dashboard1" defer></script>
 </head>
 <body>
-  <main class="shell">
-    <header>
-      <p class="brand" dir="ltr">HyperStarz</p>
-      <h1>خرید استارز تلگرام</h1>
+  <div class="shell">
+    <header class="top">
+      <span class="brand"><span aria-hidden="true">✦</span><b dir="ltr">HyperStarz</b></span>
+      <a class="help" href="https://t.me/HyperStarzBot?start=orders" data-tg aria-label="پیگیری در تلگرام">؟</a>
     </header>
 
-    <div class="routes">
-      <details class="route" name="purchase-path">
-        <summary>
-          <span>خرید از تلگرام</span>
-          <span class="toggle" aria-hidden="true"></span>
-        </summary>
-        <div class="route-body">
-          <ol>
-            <li>در تنظیمات تلگرام، «استارز من» را باز کن.</li>
-            <li>تعداد و مبلغ را بررسی کن و پرداخت را در تلگرام انجام بده.</li>
-          </ol>
-          <a class="action" id="premiumbot" href="https://t.me/PremiumBot" data-telegram target="_blank" rel="noopener noreferrer">باز کردن PremiumBot</a>
+    <main>
+      <section id="home" data-page aria-labelledby="home-title">
+        <div class="hero">
+          <div class="star-art" aria-hidden="true"><i></i><span>★</span><b>✦</b></div>
+          <h1 id="home-title">سفارش<br>استارز تلگرام</h1>
+          <button class="primary" type="button" data-open="order">سفارش جدید</button>
         </div>
-      </details>
 
-      <details class="route" id="fragment" name="purchase-path">
-        <summary>
-          <span>خرید از Fragment</span>
-          <span class="toggle" aria-hidden="true"></span>
-        </summary>
-        <div class="route-body">
-          <ol>
-            <li>صفحهٔ خرید را باز کن و نام کاربری گیرنده را بررسی کن.</li>
-            <li>تعداد و مبلغ را در Fragment ببین و همان‌جا ادامه بده.</li>
-          </ol>
-          <a class="action" href="https://fragment.com/stars/buy" target="_blank" rel="noopener noreferrer">رفتن به صفحهٔ خرید Fragment</a>
+        <div class="section-title">
+          <h2>انتخاب تعداد</h2>
+          <button type="button" class="text-button" data-open="order">تعداد دلخواه</button>
         </div>
-      </details>
+        <div class="packages">
+          <button class="package" data-quantity="50"><span aria-hidden="true">✦</span><strong>۵۰</strong><small>استارز</small></button>
+          <button class="package" data-quantity="100"><span aria-hidden="true">✦</span><strong>۱۰۰</strong><small>استارز</small></button>
+          <button class="package" data-quantity="250"><span aria-hidden="true">✦</span><strong>۲۵۰</strong><small>استارز</small></button>
+          <button class="package" data-quantity="500"><span aria-hidden="true">✦</span><strong>۵۰۰</strong><small>استارز</small></button>
+        </div>
+      </section>
 
-      <details class="route" name="purchase-path">
-        <summary>
-          <span>موجودی و پیگیری</span>
-          <span class="toggle" aria-hidden="true"></span>
-        </summary>
-        <div class="route-body">
-          <p>موجودی و تاریخچه را در «استارز من» تلگرام ببین. اگر استارز را دریافت نکردی، با شناسهٔ تراکنش از همان سرویس خرید پیگیری کن.</p>
-          <a class="action" href="https://t.me/HyperStarzBot" data-telegram target="_blank" rel="noopener noreferrer">باز کردن ربات HyperStarz</a>
+      <section id="order" data-page aria-labelledby="order-title" hidden>
+        <h1 id="order-title">درخواست استارز</h1>
+        <form id="order-form" novalidate>
+          <label class="field amount">
+            <span>تعداد استارز</span>
+            <input id="quantity" name="quantity" type="text" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="۰" aria-describedby="quantity-hint" required>
+            <small id="quantity-hint">از ۱ تا ۱۰٬۰۰۰ استارز</small>
+          </label>
+          <label class="field handle">
+            <span>نام کاربری گیرنده</span>
+            <input id="recipient" name="recipient" type="text" dir="ltr" maxlength="33" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@username" required>
+          </label>
+          <p class="error" id="form-error" role="alert" hidden></p>
+          <button class="primary full" type="submit">بررسی درخواست</button>
+        </form>
+
+        <div id="review" hidden>
+          <div class="receipt">
+            <dl>
+              <div><dt>تعداد استارز</dt><dd id="review-quantity"></dd></div>
+              <div><dt>گیرنده</dt><dd dir="ltr" id="review-recipient"></dd></div>
+            </dl>
+            <p>در این مرحله فقط درخواست ثبت می‌شود. پرداختی انجام نمی‌شود.</p>
+          </div>
+          <a class="primary full" id="submit-order" href="https://t.me/HyperStarzBot" data-tg>ادامه در ربات</a>
+          <button class="text-button edit" id="edit-order" type="button">ویرایش اطلاعات</button>
         </div>
-      </details>
-    </div>
-  </main>
+      </section>
+
+      <section id="history" data-page aria-labelledby="history-title" hidden>
+        <h1 id="history-title">سفارش‌ها</h1>
+        <div class="receipt">
+          <h2>درخواست‌های ثبت‌شده</h2>
+          <p>شماره و جزئیات هر درخواست در گفت‌وگو با ربات قابل مشاهده است.</p>
+          <a class="secondary full" href="https://t.me/HyperStarzBot?start=orders" data-tg>دیدن درخواست‌ها در ربات</a>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom" aria-label="منوی اصلی">
+      <button type="button" data-open="home" aria-current="page"><span aria-hidden="true">⌂</span>خانه</button>
+      <button type="button" data-open="order"><span aria-hidden="true">+</span>سفارش</button>
+      <button type="button" data-open="history"><span aria-hidden="true">≡</span>پیگیری</button>
+    </nav>
+  </div>
 </body>
 </html>
