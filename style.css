@@ -234,8 +234,8 @@ h2 { font-size: 1.085rem; font-weight: 750; }
   text-align: center;
   font-size: .875rem;
 }
-.steps li { padding: .35rem .15rem; border-block-end: 2px solid var(--line); }
-.steps [aria-current] { color: var(--gold); border-color: var(--gold); font-weight: 750; }
+.steps li { padding: .35rem .15rem; }
+.steps [aria-current] { color: var(--gold); font-weight: 750; }
 
 .amount { padding: .95rem 1rem; text-align: center; }
 .amount label, .field label { display: block; font-weight: 750; }
