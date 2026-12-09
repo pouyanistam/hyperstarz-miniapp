@@ -87,8 +87,8 @@ p, h1, h2, dl, dd, ol { margin: 0; }
 
 .hero {
   isolation: isolate;
-  display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: .4rem;
   min-height: 13rem;
@@ -99,13 +99,14 @@ p, h1, h2, dl, dd, ol { margin: 0; }
 }
 h1 { font-size: clamp(1.5rem, 6vw, 2.15rem); line-height: 1.35; font-weight: 800; }
 .hero h1 { font-size: clamp(1.33rem, 5.6vw, 2rem); }
-.hero-copy { display: grid; justify-items: start; gap: .6rem; min-width: 0; }
+.hero-copy { flex: 1 1 8.35rem; display: grid; justify-items: start; gap: .6rem; min-width: 0; }
 .hero-copy p { color: #e0d9cf; font-size: .875rem; }
-.hero-copy .primary { margin-block-start: .25rem; }
+.hero-copy .primary { max-inline-size: 100%; margin-block-start: .25rem; }
 .hero-logo {
   position: relative;
-  justify-self: center;
-  width: min(100%, 12rem);
+  flex: 1 1 7rem;
+  max-width: min(100%, 12rem);
+  margin-inline: auto;
   aspect-ratio: 1;
   overflow: hidden;
   mix-blend-mode: screen;
